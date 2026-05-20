@@ -18,11 +18,15 @@ const CONTACT_ITEMS = [
     icon: "📱",
     label: "Follow Us",
     value: "@TheMadePlanLtd",
-    socials: ["Instagram", "Facebook", "TikTok"],
+    socials: [
+      { name: "Instagram", url: "https://instagram.com/TheMadePlanLtd" },
+      { name: "Facebook",  url: "https://facebook.com/TheMadePlanLtd" },
+      { name: "TikTok",    url: "https://tiktok.com/@TheMadePlanLtd"  },
+    ],
   },
 ];
 
-const Contact = ({ onScrollTo }) => (
+const Contact = ({ onBooking }) => (
   <section id="contact" className="contact">
     <span className="section-eyebrow">Get In Touch</span>
 
@@ -53,8 +57,16 @@ const Contact = ({ onScrollTo }) => (
               <p className="contact__value">{value}</p>
               {socials && (
                 <div className="contact__socials">
-                  {socials.map((s) => (
-                    <span key={s} className="contact__social-link">{s}</span>
+                  {socials.map(({ name, url }) => (
+                    <a
+                      key={name}
+                      href={url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="contact__social-link"
+                    >
+                      {name}
+                    </a>
                   ))}
                 </div>
               )}
@@ -68,13 +80,7 @@ const Contact = ({ onScrollTo }) => (
       <p className="contact__location">
         Headquartered in Abuja, FCT · Serving all of Nigeria
       </p>
-      <button
-        className="btn-primary"
-        onClick={() => {
-          const el = document.getElementById("contact");
-          if (el) el.scrollIntoView({ behavior: "smooth" });
-        }}
-      >
+      <button className="btn-primary" onClick={onBooking}>
         Book a Free Consultation
       </button>
     </div>
