@@ -3,6 +3,11 @@ import "../styles/Services.css";
 
 const SERVICES = [
   {
+    icon: "🎤",
+    title: "Live Recordings & Performances",
+    desc: "Professional audio recording and live performance services for artists, events, and productions — capturing every moment with clarity and creativity.",
+  },
+  {
     icon: "💍",
     title: "Wedding Planning",
     desc: "From intimate ceremonies to grand celebrations — full-service coordination, theme design, and flawless execution.",
